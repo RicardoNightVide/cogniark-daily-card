@@ -1,44 +1,40 @@
 # cogniark-daily-card
 
-认知方舟脑科学 · 每日家庭教育图文 Skill（v1.0.0）
+认知方舟脑科学 · 每日家庭教育图文 Skill（v1.1.0）
 
 ## 能力范围
-- 小学1—6年级、初中7—9年级分学段选题与表达。
-- 多来源检索、论文/政策核验、证据分级、科学性与合规性审核。
-- 默认先给3个选题，用户确认后再撰稿和排版。
-- HTML/CSS 主排版，SVG 矢量组件，PNG 发布图，PDF 留档。
-- 适用于豆包等支持自定义 Skill/智能体指令的环境；具体工具能力由宿主决定。
+- 覆盖小学1—6年级、初中7—9年级，按发展阶段调整情境、策略和家长角色。
+- 研究问题拆解、多来源检索、论文/政策核验、证据边界与科学合规审核。
+- 默认先给3个差异化选题；用户要求直接生产时可自动完成研究、写作与排版。
+- HTML/CSS主排版、SVG矢量组件、PNG发布图、PDF打印/留档。
+- 优先使用当前环境可访问的来源和工具，不依赖Gemini、VPN或特定境外服务。
 
 ## 安装
-将本仓库下载为 ZIP，解压后把 SKILL.md 导入支持 Skill 的客户端；若不支持文件式 Skill，则将其内容作为智能体长期指令。将 templates/、schemas/、scripts/ 一并放在 Skill 工作目录中。
+下载仓库 ZIP 并解压，将SKILL.md导入支持自定义Skill的客户端；若客户端不支持文件式Skill，将SKILL.md内容作为智能体长期指令。建议将templates、schemas、research、curriculum和scripts目录一起保留在Skill工作目录。
 
-## 推荐使用方式
-1. “今天给我三个小学低段/初中阶段的家庭教育科普选题。”
-2. “选择第2题，先核验研究证据，再写成一张手机长图。”
-3. “按认知方舟蓝色品牌模板输出可编辑 HTML 和 PNG；如果不能渲染，明确说明。”
-
-## 排版技术建议
-HTML/CSS 是内容型长图的默认主模板：中文字体、自动换行、组件复用和多尺寸适配更容易维护。SVG 用于图标、流程图和精细矢量插画；PNG 用于平台发布；PDF 用于打印/归档。PPTX 适合需要人工逐页编辑的课程课件，不作为单张每日卡片的默认格式。
+## 豆包推荐指令
+“请读取本Skill及其目录文件。默认先给我3个适合认知方舟的家庭教育/学习科学科普选题；我指定主题或说直接做时，再完成研究核验、分学段写作、科学与合规审核，并按HTML模板输出可编辑文件和图片。只使用当前环境可访问的检索工具，不依赖Gemini或VPN。”
 
 ## 本地渲染（可选）
-需要 Python 3.10+ 与 Playwright：
-```bash
+需要Python 3.10+与Playwright：
 python -m pip install playwright
 python -m playwright install chromium
 python scripts/render_card.py examples/card.example.json --out output/card.png
-```
-如果运行环境无法安装 Chromium，先保留 HTML 源文件，不得伪称 PNG 已成功生成。
+可选PDF：
+python scripts/render_card.py examples/card.example.json --out output/card.png --pdf output/card.pdf
+
+如果运行环境无法安装Chromium，先保留HTML和JSON源文件，不得伪称PNG已成功生成。
+
+## 排版策略
+HTML/CSS是内容型长图的主排版源，便于中文字体、自动换行、组件复用和尺寸适配。SVG用于图标、流程图和精细矢量示意；PNG用于平台发布；PDF用于打印/归档。PPTX适合人工逐页编辑的课程课件，不作为单张每日卡片的默认格式。
 
 ## 目录
 - SKILL.md：核心工作流
 - research/RESEARCH_PROTOCOL.md：检索、证据与引用协议
-- research/SOURCE_MAP.md：建议数据库和来源地图
+- research/SOURCE_MAP.md：数据库和来源地图
 - curriculum/AGE_BANDS.md：学段适配矩阵
 - templates/card.html：品牌卡片模板
 - schemas/card.schema.json：内容数据结构
 - examples/card.example.json：示例内容
 - scripts/render_card.py：本地渲染脚本
 - CHANGELOG.md：版本记录
-
-## 版本原则
-在独立分支开发、保留主分支历史；每次升级更新 CHANGELOG。不要把“工具调用成功”当作“研究结论正确”或“图片渲染成功”。
