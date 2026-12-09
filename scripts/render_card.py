@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Render a Cogniark JSON card to PNG using local Playwright Chromium."""
+import argparse, json, sys
+from pathlib import Path
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("data", help="Path to card JSON")
+    parser.add_argument("--template", default="templates/card.html")
+    parser.add_argument("--out", default="output/card.png")
+    args = parser.parse_args()
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("Missing dependency. Run: python -m pip install playwright && python -m playwright install chromium", file=sys.stderr)
+        return 2
+    data_path = Path(args.data).resolve()
+    template_path = Path(args.template).resolve()
+    out_path = Path(args.out).resolve()
+    if not data_path.is_file() or not template_path.is_file():
+        print("Data JSON or HTML template not found.", file=sys.stderr)
+        return 2
+    payload = json.loads(data_path.read_text(encoding="utf-8"))
+    html = template_path.read_text(encoding="utf-8")
+    import json as _json
+    safe = _json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    injection = "<script>window.CARD_DATA=" + safe + ";</script>"
+    html = html.replace("</head>", injection + "</head>")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1080, "height": 1600}, device_scale_factor=1)
+        page.set_content(html, wait_until="networkidle")
+        page.evaluate("document.fonts.ready")
+        page.locator("#card").screenshot(path=str(out_path), type="png")
+        browser.close()
+    print(f"Rendered: {out_path}")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
