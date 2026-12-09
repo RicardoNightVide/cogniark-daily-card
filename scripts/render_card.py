@@ -37,7 +37,8 @@ def main():
         if args.pdf:
             pdf_path = Path(args.pdf).resolve()
             pdf_path.parent.mkdir(parents=True, exist_ok=True)
-            page.pdf(path=str(pdf_path), print_background=True, width="1080px", height="auto")
+            card_height = page.locator("#card").bounding_box()["height"]
+            page.pdf(path=str(pdf_path), print_background=True, width="1080px", height=f"{card_height}px", margin={"top":"0","right":"0","bottom":"0","left":"0"})
         browser.close()
     print(f"Rendered: {out_path}")
     if args.pdf:
