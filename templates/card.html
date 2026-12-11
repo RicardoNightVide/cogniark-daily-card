@@ -4,60 +4,222 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>认知方舟脑科学</title>
 <style>
-:root{--blue:#004DA2;--ink:#18283A;--muted:#607286;--pale:#EEF5FC;--line:#D8E5F2;--soft:#F7FAFD}
+:root{
+  --blue:#004DA2; --blue-deep:#003A7D; --navy:#10253D; --ink:#1F3040; --muted:#66788C;
+  --gold:#B8893B; --gold-lt:#D8B878; --ivory:#FBF7EE; --line:#EADFC8; --pale:#EEF5FC;
+  --red:#B33A3A; --redbg:#FBF0EE; --green:#2E7D46; --greenbg:#ECF5EE;
+  --shadow:0 12px 34px rgba(16,37,61,.08);
+}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#eef2f6;color:var(--ink);font-family:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-#card{width:1080px;margin:0 auto;background:#fff;padding:62px 76px 54px;min-height:1200px}
-.brand{display:flex;align-items:center;gap:16px;color:var(--blue);font-weight:750;font-size:27px;letter-spacing:1px}
-.mark{width:48px;height:48px;border-radius:14px;background:var(--blue);color:white;display:grid;place-items:center;font-size:20px}
-.meta{display:flex;justify-content:space-between;align-items:center;margin-top:42px;color:var(--muted);font-size:19px}
-.kicker{color:var(--blue);font-weight:700}
-h1{font-size:58px;line-height:1.2;letter-spacing:-1px;margin:18px 0 16px;color:#10253D;overflow-wrap:anywhere}
-.subtitle{font-size:26px;color:var(--muted);line-height:1.5;margin-bottom:25px}
-.grade{display:inline-block;background:var(--pale);color:var(--blue);padding:10px 18px;border-radius:22px;font-size:19px;font-weight:700;margin-bottom:24px}
-.hook{background:#EAF2FB;border-left:7px solid var(--blue);padding:25px 29px;border-radius:0 16px 16px 0;font-size:27px;line-height:1.55;margin:0 0 24px}
-.section{padding:22px 0;border-bottom:1px solid var(--line)}
-.section h2{font-size:28px;color:var(--blue);margin:0 0 10px}
-.section p{font-size:24px;line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.takeaway{margin-top:27px;background:var(--blue);color:#fff;border-radius:18px;padding:27px 31px}
-.takeaway h2{font-size:25px;margin:0 0 10px;color:#fff}
-.takeaway p{font-size:25px;line-height:1.55;margin:0}
-.evidence{font-size:17px;line-height:1.55;color:#607286;margin-top:23px;overflow-wrap:anywhere}
-.sources{margin-top:10px;font-size:16px;line-height:1.5;color:#607286}
+html,body{margin:0;padding:0;background:linear-gradient(180deg,#F3EEE4 0%,#F8F4EC 100%);color:var(--ink);font-family:"Hiragino Sans GB","STHeiti","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+#card{position:relative;width:1080px;margin:0 auto;background:#FFFDF9;padding:46px 60px 42px;min-height:1200px;overflow:hidden}
+
+/* 顶栏 */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.logo{height:56px;width:auto;display:block}
+.tag{background:transparent;border:1px solid var(--gold-lt);color:var(--gold);font-weight:700;font-size:18px;padding:9px 18px;border-radius:20px;white-space:nowrap;letter-spacing:1px}
+
+/* 刊头深蓝面板 */
+.masthead{position:relative;background:linear-gradient(135deg,#003A7D 0%,#004DA2 58%,#005FB4 100%);border-radius:24px;padding:34px 36px 30px;overflow:hidden;box-shadow:var(--shadow);margin-top:24px}
+.mast-veil{position:absolute;right:14px;top:50%;transform:translateY(-50%);height:310px;width:auto;opacity:.38;pointer-events:none;filter:saturate(.92) blur(.3px)}
+.mast-top{position:relative;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.kicker{color:var(--gold-lt);font-weight:800;font-size:21px;letter-spacing:4px}
+.series-tag{position:relative;border:1px solid rgba(216,184,120,.55);color:#F1E3C6;background:rgba(216,184,120,.10);font-weight:700;font-size:18px;padding:7px 16px;border-radius:14px;letter-spacing:1px}
+h1{position:relative;font-size:44px;line-height:1.18;letter-spacing:.5px;margin:0 0 14px;color:#F7FBFF;overflow-wrap:anywhere}
+.theme{position:relative;font-size:23px;color:#C9D9EC;line-height:1.5;margin-bottom:20px}
+.meta-row{position:relative;display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.datepill{background:rgba(255,255,255,.14);color:#EAF2FB;font-size:19px;padding:10px 20px;border-radius:22px}
+.issue{background:linear-gradient(135deg,var(--gold-lt),var(--gold));color:#fff;font-weight:700;font-size:19px;padding:9px 18px;border-radius:13px}
+.article-title{position:relative;font-size:38px;line-height:1.3;margin:0;color:#fff;font-weight:800;overflow-wrap:anywhere}
+
+/* 金句 */
+.quote{position:relative;background:var(--ivory);border-left:5px solid var(--gold);border-radius:0 18px 18px 0;padding:26px 30px;margin:24px 0;font-size:26px;line-height:1.6;color:var(--navy);font-weight:700}
+.quote::before{content:"“";font-size:32px;color:var(--gold);margin-right:6px}
+
+/* 模块卡片 */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 28px;margin-bottom:20px;box-shadow:var(--shadow)}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mark{width:12px;height:12px;border-radius:3px;background:var(--gold);flex:0 0 auto}
+.sec-title{font-size:27px;font-weight:800;margin:0;color:var(--navy)}
+.sec-body{font-size:24px;line-height:1.7;margin:0;color:#26384B;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* 三步方法 */
+.methods{list-style:none;margin:0;padding:0}
+.methods li{display:flex;gap:18px;padding:14px 0;align-items:flex-start}
+.methods li+li{border-top:1px solid var(--line)}
+.m-num{flex:0 0 40px;height:40px;border-radius:50%;background:var(--pale);color:var(--blue);font-weight:800;font-size:22px;display:grid;place-items:center;margin-top:2px}
+.m-text{font-size:24px;line-height:1.65;color:#26384B;white-space:pre-wrap;overflow-wrap:anywhere}
+.m-text b{color:var(--blue)}
+
+/* 话术对照 */
+.talk{border-radius:16px;padding:22px 26px;margin-top:16px}
+.talk:first-of-type{margin-top:0}
+.talk-tag{display:inline-block;font-weight:800;font-size:22px;margin-bottom:8px}
+.talk ul{list-style:none;margin:0;padding:0}
+.talk li{display:flex;gap:12px;padding:9px 0;font-size:23px;line-height:1.6;color:#26384B;white-space:pre-wrap;overflow-wrap:anywhere}
+.talk li+li{border-top:1px dashed rgba(0,0,0,.08)}
+.talk .mark{flex:0 0 auto;width:auto;height:auto;background:none;font-weight:800}
+.talk.avoid{background:var(--redbg)}
+.talk.avoid .talk-tag,.talk.avoid .mark{color:var(--red)}
+.talk.encourage{background:var(--greenbg)}
+.talk.encourage .talk-tag,.talk.encourage .mark{color:var(--green)}
+
+/* 今日行动 */
+.action{position:relative;background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue) 100%);border-top:3px solid var(--gold-lt);border-radius:20px;padding:30px 32px;margin-bottom:20px;box-shadow:var(--shadow)}
+.action h3{font-size:28px;color:#fff;margin:0 0 12px;letter-spacing:2px}
+.action p{font-size:25px;line-height:1.6;margin:0;color:#fff}
+
+/* 分学段建议 */
+.bands{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 28px;margin-bottom:20px;box-shadow:var(--shadow)}
+.bands-title{text-align:center;font-size:25px;color:var(--muted);letter-spacing:4px;margin:0 0 20px}
+.band-row{display:flex;gap:18px;align-items:flex-start;padding:15px 0}
+.band-row+ .band-row{border-top:1px solid var(--line)}
+.band-tag{flex:0 0 118px;background:var(--pale);color:var(--blue);font-weight:800;font-size:20px;text-align:center;padding:10px 8px;border-radius:14px}
+.band-body{font-size:23px;line-height:1.65;color:#26384B;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* 证据与来源 */
+.evidence{font-size:17px;line-height:1.6;color:var(--muted);margin-top:18px;overflow-wrap:anywhere}
+.sources{margin-top:10px;font-size:16px;line-height:1.6;color:var(--muted)}
 .sources a{color:var(--blue);text-decoration:none}
-footer{margin-top:34px;padding-top:20px;border-top:2px solid var(--line);display:flex;justify-content:space-between;color:#6C7B8C;font-size:17px}
+.sources .src{display:block;margin:6px 0}
+
+footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;color:#6C7B8C;font-size:18px}
+.org{font-weight:800;color:var(--navy);font-size:20px}
+.footer-note{color:var(--muted)}
 @media print{html,body{background:#fff}#card{margin:0}}
 </style>
 </head>
 <body>
 <main id="card">
-  <div class="brand"><div class="mark">方舟</div><span id="brand">认知方舟脑科学</span></div>
-  <div class="meta"><span class="kicker" id="series">家庭教育 · 脑科学科普</span><span id="date"></span></div>
-  <h1 id="title">每日成长主题</h1>
-  <div class="subtitle" id="subtitle"></div>
-  <div class="grade" id="grade"></div>
-  <div class="hook" id="hook"></div>
-  <div id="sections"></div>
-  <div class="takeaway"><h2>今日行动</h2><p id="takeaway"></p></div>
+  <header class="topbar">
+    <img class="logo" id="logo" src="assets/logo.png" alt="认知方舟脑科学">
+    <span class="tag" id="headerTag"></span>
+  </header>
+
+  <div class="masthead">
+    <img class="mast-veil" src="assets/brain.png" alt="" aria-hidden="true">
+    <div class="mast-top">
+      <span class="kicker" id="kicker"></span>
+      <span class="series-tag" id="seriesTag"></span>
+    </div>
+    <h1 id="columnTitle"></h1>
+    <div class="theme" id="themeLine"></div>
+    <div class="meta-row">
+      <span class="datepill" id="datePill"></span>
+      <span class="issue" id="issue"></span>
+    </div>
+    <h2 class="article-title" id="title"></h2>
+  </div>
+
+  <div class="quote" id="quote"></div>
+
+  <section class="card">
+    <div class="sec-head"><span class="mark"></span><h3 class="sec-title" id="sceneTitle"></h3></div>
+    <p class="sec-body" id="sceneBody"></p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="mark"></span><h3 class="sec-title" id="insightTitle"></h3></div>
+    <p class="sec-body" id="insightBody"></p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="mark"></span><h3 class="sec-title" id="methodsTitle"></h3></div>
+    <ol class="methods" id="methods"></ol>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="mark"></span><h3 class="sec-title" id="talkTitle"></h3></div>
+    <div class="talk avoid">
+      <span class="talk-tag" id="avoidTag"></span>
+      <ul id="avoidList"></ul>
+    </div>
+    <div class="talk encourage">
+      <span class="talk-tag" id="encourageTag"></span>
+      <ul id="encourageList"></ul>
+    </div>
+  </section>
+
+  <section class="action">
+    <h3 id="actionTitle"></h3>
+    <p id="actionBody"></p>
+  </section>
+
+  <section class="bands">
+    <h3 class="bands-title" id="bandsTitle"></h3>
+    <div id="bands"></div>
+  </section>
+
   <div class="evidence" id="evidence"></div>
   <div class="sources" id="sources"></div>
-  <footer><span id="footer">科学理解孩子，陪伴持续成长</span><span>COGNIARK</span></footer>
+  <footer>
+    <span class="org" id="footerOrg"></span>
+    <span class="footer-note" id="footerNote"></span>
+  </footer>
 </main>
+
 <script>
 const data=window.CARD_DATA||{};
-const gradeNames={"G1-2":"小学1—2年级","G3-4":"小学3—4年级","G5-6":"小学5—6年级","G7-8":"初中7—8年级","G9":"初中9年级","G1-9":"小学—初中"};
-const set=(id,v)=>{document.getElementById(id).textContent=v||""};
-set("brand",data.brand||"认知方舟脑科学");
-set("series",data.series||"家庭教育 · 脑科学科普");
-set("date",data.date||"");
-set("title",data.title);set("subtitle",data.subtitle);
-set("grade",gradeNames[data.grade_band]||data.grade_band);
-set("hook",data.hook);set("takeaway",data.takeaway);
+const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v||"";};
+set("headerTag",data.header_tag||"家庭教育 · 脑科学科普");
+set("kicker",data.kicker||"智慧父母");
+set("seriesTag",data.series_tag);
+set("columnTitle",data.column_title);
+set("themeLine",data.theme_line);
+set("datePill",data.date||"");
+set("issue",data.issue||"");
+set("title",data.title);
+set("quote",data.quote);
+
+set("sceneTitle",(data.scene&&data.scene.heading)||"场景");
+set("sceneBody",data.scene&&data.scene.body);
+set("insightTitle",(data.insight&&data.insight.heading)||"核心认知");
+set("insightBody",data.insight&&data.insight.body);
+
+set("methodsTitle",(data.methods&&data.methods.heading)||"三步方法");
+const mw=document.getElementById("methods");
+(data.methods&&data.methods.items||[]).forEach((m,i)=>{
+  const li=document.createElement("li");
+  const n=document.createElement("span");n.className="m-num";n.textContent=i+1;
+  const t=document.createElement("span");t.className="m-text";t.textContent=m.body||"";
+  if(m.label){const b=document.createElement("b");b.textContent=m.label+"：";t.prepend(b);}
+  li.append(n,t);mw.append(li);
+});
+
+set("talkTitle",(data.talk&&data.talk.heading)||"试着这样说");
+set("avoidTag",(data.talk&&data.talk.avoid&&data.talk.avoid.tag)||"× 少说");
+set("encourageTag",(data.talk&&data.talk.encourage&&data.talk.encourage.tag)||"√ 多说");
+const fillList=(ulId,items,mark)=>{
+  const ul=document.getElementById(ulId);ul.innerHTML="";
+  (items||[]).forEach(txt=>{
+    const li=document.createElement("li");
+    const mk=document.createElement("span");mk.className="mark";mk.textContent=mark;
+    const t=document.createElement("span");t.textContent=txt;
+    li.append(mk,t);ul.append(li);
+  });
+};
+fillList("avoidList",data.talk&&data.talk.avoid&&data.talk.avoid.items,"×");
+fillList("encourageList",data.talk&&data.talk.encourage&&data.talk.encourage.items,"√");
+
+set("actionTitle",(data.action&&data.action.heading)||"今日行动");
+set("actionBody",data.action&&data.action.body);
+
+set("bandsTitle",(data.bands&&data.bands.heading)||"— 分学段建议 —");
+const bw=document.getElementById("bands");
+(data.bands&&data.bands.items||[]).forEach(b=>{
+  const row=document.createElement("div");row.className="band-row";
+  const tag=document.createElement("span");tag.className="band-tag";tag.textContent=b.tag||"";
+  const body=document.createElement("span");body.className="band-body";body.textContent=b.body||"";
+  row.append(tag,body);bw.append(row);
+});
+
 set("evidence",data.evidence_note);
-set("footer",data.footer||"科学理解孩子，陪伴持续成长");
-const wrap=document.getElementById("sections");
-(data.sections||[]).forEach(s=>{const section=document.createElement("section");section.className="section";const h=document.createElement("h2");h.textContent=s.heading||"";const p=document.createElement("p");p.textContent=s.body||"";section.append(h,p);wrap.append(section)});
-const sourceWrap=document.getElementById("sources");
-(data.sources||[]).forEach(s=>{const a=document.createElement("a");a.textContent=s.label||s.url;a.href=s.url||"#";a.target="_blank";a.rel="noopener noreferrer";sourceWrap.append(a);const sep=document.createTextNode("　");sourceWrap.append(sep)});
+const sw=document.getElementById("sources");
+(data.sources||[]).forEach(s=>{
+  const a=document.createElement("a");a.className="src";a.textContent=s.label||s.url;a.href=s.url||"#";a.target="_blank";a.rel="noopener noreferrer";
+  sw.append(a);
+});
+set("footerOrg",data.footer||"认知方舟脑科学");
+set("footerNote",data.footer_note||"");
 </script>
 </body></html>

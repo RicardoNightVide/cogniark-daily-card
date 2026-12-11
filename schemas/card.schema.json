@@ -1,31 +1,118 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Cogniark Daily Card",
+  "title": "Cogniark Daily Card v1.1.0",
   "type": "object",
-  "required": ["brand", "title", "grade_band", "hook", "sections", "takeaway"],
+  "required": ["brand", "title", "grade_band", "series_tag", "quote", "scene", "insight", "methods", "talk", "action", "bands"],
   "properties": {
     "brand": {"type": "string", "default": "认知方舟脑科学"},
+    "header_tag": {"type": "string", "maxLength": 24},
+    "kicker": {"type": "string", "default": "智慧父母", "maxLength": 12, "description": "固定栏目名，每张卡片不变"},
+    "series_tag": {"type": "string", "maxLength": 16, "description": "系列标签，按本期主题填写，如 亲子关系 · 情绪沟通"},
+    "column_title": {"type": "string", "maxLength": 36, "description": "常驻栏目名，如“每天进步一点点”"},
+    "theme_line": {"type": "string", "maxLength": 72},
+    "date": {"type": "string", "maxLength": 30},
+    "issue": {"type": "string", "maxLength": 16},
     "title": {"type": "string", "minLength": 4, "maxLength": 36},
     "subtitle": {"type": "string", "maxLength": 72},
-    "series": {"type": "string", "maxLength": 24},
-    "date": {"type": "string", "maxLength": 20},
     "grade_band": {"type": "string", "enum": ["G1-2", "G3-4", "G5-6", "G7-8", "G9", "G1-9"]},
-    "hook": {"type": "string", "maxLength": 140},
-    "sections": {
-      "type": "array",
-      "minItems": 1,
-      "maxItems": 5,
-      "items": {
-        "type": "object",
-        "required": ["heading", "body"],
-        "properties": {
-          "heading": {"type": "string", "minLength": 1, "maxLength": 24},
-          "body": {"type": "string", "minLength": 1, "maxLength": 420}
-        },
-        "additionalProperties": false
-      }
+    "quote": {"type": "string", "maxLength": 140},
+    "scene": {
+      "type": "object",
+      "required": ["heading", "body"],
+      "properties": {
+        "heading": {"type": "string", "maxLength": 24},
+        "body": {"type": "string", "maxLength": 320}
+      },
+      "additionalProperties": false
     },
-    "takeaway": {"type": "string", "maxLength": 220},
+    "insight": {
+      "type": "object",
+      "required": ["heading", "body"],
+      "properties": {
+        "heading": {"type": "string", "maxLength": 24},
+        "body": {"type": "string", "maxLength": 420}
+      },
+      "additionalProperties": false
+    },
+    "methods": {
+      "type": "object",
+      "required": ["heading", "items"],
+      "properties": {
+        "heading": {"type": "string", "maxLength": 24},
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["body"],
+            "properties": {
+              "label": {"type": "string", "maxLength": 16},
+              "body": {"type": "string", "maxLength": 300}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "talk": {
+      "type": "object",
+      "required": ["heading", "avoid", "encourage"],
+      "properties": {
+        "heading": {"type": "string", "maxLength": 24},
+        "avoid": {
+          "type": "object",
+          "required": ["tag", "items"],
+          "properties": {
+            "tag": {"type": "string", "maxLength": 12},
+            "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string", "maxLength": 200}}
+          },
+          "additionalProperties": false
+        },
+        "encourage": {
+          "type": "object",
+          "required": ["tag", "items"],
+          "properties": {
+            "tag": {"type": "string", "maxLength": 12},
+            "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string", "maxLength": 200}}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "required": ["heading", "body"],
+      "properties": {
+        "heading": {"type": "string", "maxLength": 16},
+        "body": {"type": "string", "maxLength": 220}
+      },
+      "additionalProperties": false
+    },
+    "bands": {
+      "type": "object",
+      "required": ["heading", "items"],
+      "properties": {
+        "heading": {"type": "string", "maxLength": 24},
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["tag", "body"],
+            "properties": {
+              "tag": {"type": "string", "maxLength": 14},
+              "body": {"type": "string", "maxLength": 260}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "evidence_note": {"type": "string", "maxLength": 300},
     "sources": {
       "type": "array",
@@ -42,7 +129,8 @@
         "additionalProperties": false
       }
     },
-    "footer": {"type": "string", "maxLength": 60, "default": "科学理解孩子，陪伴持续成长"}
+    "footer": {"type": "string", "maxLength": 60, "default": "认知方舟脑科学"},
+    "footer_note": {"type": "string", "maxLength": 40, "description": "仅保留“家庭教育每日微课 · 第 N 期”，不写学期总期数"}
   },
   "additionalProperties": false
 }

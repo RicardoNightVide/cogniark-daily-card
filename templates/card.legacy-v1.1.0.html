@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>认知方舟脑科学</title>
+<style>
+:root{--blue:#004DA2;--ink:#18283A;--muted:#607286;--pale:#EEF5FC;--line:#D8E5F2;--soft:#F7FAFD}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#eef2f6;color:var(--ink);font-family:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+#card{width:1080px;margin:0 auto;background:#fff;padding:62px 76px 54px;min-height:1200px}
+.brand{display:flex;align-items:center;gap:16px;color:var(--blue);font-weight:750;font-size:27px;letter-spacing:1px}
+.mark{width:48px;height:48px;border-radius:14px;background:var(--blue);color:white;display:grid;place-items:center;font-size:20px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:42px;color:var(--muted);font-size:19px}
+.kicker{color:var(--blue);font-weight:700}
+h1{font-size:58px;line-height:1.2;letter-spacing:-1px;margin:18px 0 16px;color:#10253D;overflow-wrap:anywhere}
+.subtitle{font-size:26px;color:var(--muted);line-height:1.5;margin-bottom:25px}
+.grade{display:inline-block;background:var(--pale);color:var(--blue);padding:10px 18px;border-radius:22px;font-size:19px;font-weight:700;margin-bottom:24px}
+.hook{background:#EAF2FB;border-left:7px solid var(--blue);padding:25px 29px;border-radius:0 16px 16px 0;font-size:27px;line-height:1.55;margin:0 0 24px}
+.section{padding:22px 0;border-bottom:1px solid var(--line)}
+.section h2{font-size:28px;color:var(--blue);margin:0 0 10px}
+.section p{font-size:24px;line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.takeaway{margin-top:27px;background:var(--blue);color:#fff;border-radius:18px;padding:27px 31px}
+.takeaway h2{font-size:25px;margin:0 0 10px;color:#fff}
+.takeaway p{font-size:25px;line-height:1.55;margin:0}
+.evidence{font-size:17px;line-height:1.55;color:#607286;margin-top:23px;overflow-wrap:anywhere}
+.sources{margin-top:10px;font-size:16px;line-height:1.5;color:#607286}
+.sources a{color:var(--blue);text-decoration:none}
+footer{margin-top:34px;padding-top:20px;border-top:2px solid var(--line);display:flex;justify-content:space-between;color:#6C7B8C;font-size:17px}
+@media print{html,body{background:#fff}#card{margin:0}}
+</style>
+</head>
+<body>
+<main id="card">
+  <div class="brand"><div class="mark">方舟</div><span id="brand">认知方舟脑科学</span></div>
+  <div class="meta"><span class="kicker" id="series">家庭教育 · 脑科学科普</span><span id="date"></span></div>
+  <h1 id="title">每日成长主题</h1>
+  <div class="subtitle" id="subtitle"></div>
+  <div class="grade" id="grade"></div>
+  <div class="hook" id="hook"></div>
+  <div id="sections"></div>
+  <div class="takeaway"><h2>今日行动</h2><p id="takeaway"></p></div>
+  <div class="evidence" id="evidence"></div>
+  <div class="sources" id="sources"></div>
+  <footer><span id="footer">科学理解孩子，陪伴持续成长</span><span>COGNIARK</span></footer>
+</main>
+<script>
+const data=window.CARD_DATA||{};
+const gradeNames={"G1-2":"小学1—2年级","G3-4":"小学3—4年级","G5-6":"小学5—6年级","G7-8":"初中7—8年级","G9":"初中9年级","G1-9":"小学—初中"};
+const set=(id,v)=>{document.getElementById(id).textContent=v||""};
+set("brand",data.brand||"认知方舟脑科学");
+set("series",data.series||"家庭教育 · 脑科学科普");
+set("date",data.date||"");
+set("title",data.title);set("subtitle",data.subtitle);
+set("grade",gradeNames[data.grade_band]||data.grade_band);
+set("hook",data.hook);set("takeaway",data.takeaway);
+set("evidence",data.evidence_note);
+set("footer",data.footer||"科学理解孩子，陪伴持续成长");
+const wrap=document.getElementById("sections");
+(data.sections||[]).forEach(s=>{const section=document.createElement("section");section.className="section";const h=document.createElement("h2");h.textContent=s.heading||"";const p=document.createElement("p");p.textContent=s.body||"";section.append(h,p);wrap.append(section)});
+const sourceWrap=document.getElementById("sources");
+(data.sources||[]).forEach(s=>{const a=document.createElement("a");a.textContent=s.label||s.url;a.href=s.url||"#";a.target="_blank";a.rel="noopener noreferrer";sourceWrap.append(a);const sep=document.createTextNode("　");sourceWrap.append(sep)});
+</script>
+</body></html>

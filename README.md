@@ -33,7 +33,10 @@ HTML/CSS是内容型长图的主排版源，便于中文字体、自动换行、
 - research/RESEARCH_PROTOCOL.md：检索、证据与引用协议
 - research/SOURCE_MAP.md：数据库和来源地图
 - curriculum/AGE_BANDS.md：学段适配矩阵
-- templates/card.html：品牌卡片模板
+- templates/card.html：品牌卡片模板（场景—核心认知—三步方法—话术对照—今日行动—分学段建议）
+- templates/card.legacy-v1.1.0.html：v1.1.0 旧版模板备份
+- assets/logo.png：品牌标识
+- assets/brain.png：刊头半透明低多边形网格大脑水印图
 - schemas/card.schema.json：内容数据结构
 - examples/card.example.json：示例内容
 - scripts/render_card.py：本地渲染脚本
