@@ -1,0 +1,6 @@
+# 认知方舟每日卡片 Skill — Python 依赖
+# 需要 Python 3.10+
+jsonschema>=4.21.0
+
+# 可选：优先使用 Playwright 渲染；未安装时脚本会回退到本机 Chrome/Chromium
+# playwright>=1.44.0
